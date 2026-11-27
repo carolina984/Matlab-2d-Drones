@@ -19,6 +19,7 @@ for i = 1:n
     old_P{i} = S{i}.P; 
 end
 
+nstrip = 0;
 for f = 1:cfg.num_spawn_iter
     new_mu = cell(1,n);  
     new_P = cell(1,n);
@@ -41,6 +42,7 @@ for f = 1:cfg.num_spawn_iter
             P_j = old_P{j};
 
             if ~isempty(prev_mess_L{j,i}) %exclude previous message from i to j
+                nstrip = nstrip + 1;
                 L = inv(P_j) - prev_mess_L{j,i};
                 e = P_j\mu_j   - prev_mess_e{j,i};
                 P_j = inv(L);  
@@ -71,4 +73,5 @@ for i = 1:n
     S{i}.P = old_P{i}; 
 end
 
+%fprintf('k=%d  stripped %d of %d fusions\n', k, nstrip, nnz(~isnan(squeeze(z(1,:,:)))) * cfg.num_spawn_iter);
 end

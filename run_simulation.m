@@ -42,6 +42,7 @@ for mc = 1:num_mc
                                                           % shared by all
     for a = 1:nA
         alg = algs{a}();
+        joint = isfield(alg, 'joint') && alg.joint;
         rng(50000 + 100*mc + a);        % only the ALGORITHM's randomness
 
         % start every drone
@@ -53,8 +54,12 @@ for mc = 1:num_mc
         % walk through time
         for k = 1:K
             if k > 1
-                for i = 1:n
-                    S{i} = alg.predict(S{i}, meas, i, k, cfg);
+                if joint
+                    S = alg.predict_all(S, meas, k, cfg);
+                else
+                    for i = 1:n
+                        S{i} = alg.predict(S{i}, meas, i, k, cfg);
+                    end
                 end
                 if mod(k, k_correct) == 0
                     S = alg.correct(S, meas, k, cfg);
@@ -64,7 +69,7 @@ for mc = 1:num_mc
                 mu = alg.estimate(S{i});
                 err(i,k,mc,a) = norm(mu(1:2) - meas.truth(:,i,k));
                 e = mu(1:2) - meas.truth(:,i,k);
-                nees(i,k,mc,a) = e.' * (S{i}.P(1:2,1:2) \ e);
+                %nees(i,k,mc,a) = e.' * (S{i}.P(1:2,1:2) \ e);
             end
         end
 
@@ -103,6 +108,8 @@ for a = 1:nA
     end
 end
 fprintf('(negative = better than %s; "+- x" spanning zero = no difference)\n\n', names{1});
+
+
 
 %% ---- plot: error against time, one line per algorithm -----------------
 meanOverTime = zeros(K, nA);
