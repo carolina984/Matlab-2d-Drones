@@ -14,10 +14,10 @@ end
 
 function s = predict(s, meas, i, k, cfg)
 u = meas.u(:,i,k);
-Q = cfg.sigma_process^2 * eye(4);
+%Q = cfg.sigma_process^2 * eye(4);
 
 [s.P, s.mu] = prediction_operation_with_angles(0, 0, s.mu, s.P, ...
-    meas.theta(i,k), cfg.sigma_theta, meas.vel(:,i,k), u, cfg.A, cfg.B, Q, ...
+    meas.theta(i,k), cfg.sigma_theta, meas.vel(:,i,k), u, cfg.A, cfg.B, cfg.Q_cov, ...
     cfg.H_vel, cfg.V_cov, meas.gps(:,i,k), meas.gps_on(k,i), cfg.gps_cov);
 end
 

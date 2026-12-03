@@ -15,13 +15,13 @@ cfg.traj = struct('formation_spacing', 15, 'speed', 8, ...
                   'dt', 0.1, 'sweep', -1);
 cfg.traj.rings = 1;          % 19 drones, diameter 4
 % ---- timing ------------------------------------------------------------
-cfg.dt     = 0.5;              % filter step [s]
+cfg.dt     = 0.1;              % filter step [s]
 cfg.dt_sim = cfg.traj.dt;      % trajectory sample step [s]
-cfg.k_last = 200;
+cfg.k_last = 800;
 
 % ---- sensors -----------------------------------------------------------
 cfg.sigma_theta  = 0.1;       % heading sd [rad]
-cfg.sigma_a      = 0.2;        % accelerometer sd [m/s^2]
+cfg.sigma_a      = 0.17;        % accelerometer sd [m/s^2]
 cfg.sigma_process = 0.4;           % motion model
 cfg.velocity_std = 0.2;        % body-frame velocity sd [m/s]
 cfg.range_std    = 0.1;        % ranging sd [m]
@@ -30,7 +30,7 @@ cfg.gps_std      = 2;        % GPS sd [m]
 
 % ---- GPS availability (simplified Gilbert, two-state Markov) ----------
 cfg.gps_availability = 0.1;   % long-run fraction of steps with a fix
-cfg.gps_mean_outage  = 60;     % mean outage length [steps]
+cfg.gps_mean_outage  = 30;     % mean outage length [steps]
 
 % who gets gps
 
@@ -48,7 +48,7 @@ cfg.num_spawn_iter       = 3;
 cfg.intra_samples = 2000;
 cfg.inter_samples = 500;
 cfg.kk            = 2;         % candidate oversampling
-cfg.h = cfg.range_std;      % kernel bandwidth
+cfg.h = 0.15;      % kernel bandwidth
 
 % ---- initialisation ----------------------------------------------------
 cfg.start = 0;
@@ -91,4 +91,5 @@ cfg.B = [0.5*cfg.dt^2 0;
 
 cfg.H_vel = [0 0 1 0;
          0 0 0 1];
+%cfg.Q_cov = cfg.B * cfg.A_noise * cfg.B.';
 end

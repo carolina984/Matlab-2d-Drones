@@ -14,9 +14,9 @@ end
 
 function s = predict(s, meas, i, k, cfg)
 u = meas.u(:,i,k);
-Q = cfg.sigma_process^2 * eye(4);
+%Q = cfg.sigma_process^2 * eye(4);
 s.bel = prediction_operation_particles(s.bel, meas.theta(i,k), ...
-    cfg.sigma_theta, meas.vel(:,i,k), u, cfg.A, cfg.B, Q, cfg.V_cov, ...
+    cfg.sigma_theta, meas.vel(:,i,k), u, cfg.A, cfg.B, cfg.Q_cov, cfg.V_cov, ...
     meas.gps(:,i,k), meas.gps_on(k,i), cfg.gps_cov);
 
 % resample here, before the correction reads the belief as a density

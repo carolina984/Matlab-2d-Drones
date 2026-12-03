@@ -15,13 +15,17 @@
 %R1 = run_simulation({@alg_pred_lin, @alg_spawn_lin}, 10, sim_config(struct('num_spawn_iter',1)));
 % R2 = run_simulation({@alg_pred_lin, @alg_spawn_lin}, 10, sim_config(struct('num_spawn_iter',2)));
 % R3 = run_simulation({@alg_pred_lin, @alg_spawn_lin}, 10, sim_config(struct('num_spawn_iter',3)));
-R1 = run_simulation({@() alg_ekf_central('lidar'), @alg_ekf_central, @alg_pred_lin, @alg_spawn_range_lin, @alg_bp_range_lin, @alg_spawn_lidar, @alg_bp_lidar, @alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2)));
-R2 = run_simulation({@alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2, 'h', 0.15)));
-R3= run_simulation({@alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2, 'h', 0.2)));
+%R1 = run_simulation({@() alg_ekf_central('lidar'), @alg_ekf_central, @alg_spawn_range_lin, @alg_bp_range_lin, @alg_spawn_lidar, @alg_bp_lidar, @alg_pred_pf, @alg_spawn_range_pf}, 5, sim_config(struct('num_spawn_iter',2)));
 
-R4 = run_simulation({@() alg_ekf_central('lidar'), @alg_ekf_central, @alg_pred_lin, @alg_spawn_range_lin, @alg_bp_range_lin, @alg_spawn_lidar, @alg_bp_lidar, @alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2,'start', 1)));
-R5 = run_simulation({@alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2, 'h', 0.15, 'start', 1)));
-R6= run_simulation({@alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2, 'h', 0.2, 'start', 1)));
+%R = run_simulation({@alg_pred_lin}, 10, sim_config(struct('num_spawn_iter',2)));
+R = run_simulation({@alg_pred_lin, @alg_pred_pf, @alg_spawn_range_lin, @alg_spawn_range_pf}, 10, sim_config(struct('num_spawn_iter',2)));
+
+%R2 = run_simulation({@alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2, 'h', 0.15)));
+%R3= run_simulation({@alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2, 'h', 0.2)));
+
+%R4 = run_simulation({@() alg_ekf_central('lidar'), @alg_ekf_central, @alg_pred_lin, @alg_spawn_range_lin, @alg_bp_range_lin, @alg_spawn_lidar, @alg_bp_lidar}, 3, sim_config(struct('num_spawn_iter',2,'start', 1)));
+%R5 = run_simulation({@alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2, 'h', 0.15, 'start', 1)));
+%R6= run_simulation({@alg_pred_pf, @alg_spawn_range_pf}, 3, sim_config(struct('num_spawn_iter',2, 'h', 0.2, 'start', 1)));
 %R = run_simulation({@() alg_ekf_central('lidar'), @alg_spawn_lidar, @alg_bp_lidar}, 50);
 
 figure('Color','w'); hold on; grid on

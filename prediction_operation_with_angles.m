@@ -1,7 +1,12 @@
 function [P_new, mu_new, Rt_] = prediction_operation_with_angles(index, i, mu_old,P_old, theta, sigma_theta, vel_measured, u, A, B, Q_cov, H_vel, V_cov, gps_measured, add_gps, gps_cov)
 
+    A_noise = [0.4 0;
+        0 0.4];
+
+
     H_gps = [1 0 0 0;
         0 1 0 0];
+
 
 
     R_ = [cos(theta) -sin(theta); sin(theta) cos(theta)];
@@ -20,7 +25,12 @@ function [P_new, mu_new, Rt_] = prediction_operation_with_angles(index, i, mu_ol
     % sigma_process = 0.2;                        % motion model
     % Q_cov = sigma_process^2 * eye(4);
 
-    P_old  = A*P_old*A' + (B*dRt_*u)*sigma_theta^2*(u'*dR_*B') + Q_cov; % (B*dRt_*A_noise'*dR_*B'); 
+    Q_cov;
+    sigma_a = 0.17;                           % m/s^2 per axis = g*sigma_tilt
+    A_noise = sigma_a^2 * eye(2);
+    %cfg.Q_cov   = B * A_noise * B.';
+    B*dRt_*A_noise'*dR_*B';
+    P_old  = A*P_old*A' + (B*dRt_*u)*sigma_theta^2*(u'*dR_*B') + B * A_noise * B.';% + Q_cov; 
     %P_0 = 1 * eye(4);
     % motion model factor (converted to canonical form)
     lambda_m = inv(P_old);
