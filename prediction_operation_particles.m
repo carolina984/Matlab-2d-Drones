@@ -71,6 +71,11 @@ c  = cos(th);  s = sin(th);
 a_gx =  c*u(1) + s*u(2);
 a_gy = -s*u(1) + c*u(2);
 
+ sigma_a = 0.17;                           % m/s^2 per axis = g*sigma_tilt
+ A_noise = sigma_a^2 * eye(2);
+ Q_cov = B * A_noise * B.';
+% ---- rotation matrices ---
+
 X = X * A.' + [a_gx, a_gy] * B.';          % A*x + B*(Rt_*u), vectorised
 X = X + randn(N, 4) * chol(Q_cov, 'lower').';
 

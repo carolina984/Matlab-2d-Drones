@@ -18,6 +18,13 @@ for f = 1:cfg.num_spawn_iter
         mu = S{i}.mu;  
         P = S{i}.P;          % start from the prediction
         for j = 1:n
+            % H  = [1 0 0 0; 0 1 0 0];
+            % d  = H*(old_mu{j} - mu);
+            % rp = norm(d);
+            % Aj = (d.'*H)/rp;
+            % s2 = Aj*P*Aj.' + Aj*old_P{j}*Aj.' + cfg.range_std^2;
+            % fprintf('k%4d f%d i%d j%d  innov %+8.4f  sd %7.4f  ratio %+7.2f\n', ...
+            %         k, f, i, j, z(i,j)-rp, sqrt(s2), (z(i,j)-rp)/sqrt(s2));
             if j == i || isnan(z(i,j)), continue; end
             [mu, P] = intermeasurement_range_linearized(old_mu{j}, old_P{j}, mu, P, cfg.range_std, z(i,j));
         end

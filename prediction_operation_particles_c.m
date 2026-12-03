@@ -68,6 +68,11 @@ H_gps = [1 0 0 0;
 H_vel = [0 0 1 0;
          0 0 0 1];
 
+
+
+ sigma_a = 0.17;                           % m/s^2 per axis = g*sigma_tilt
+ A_noise = sigma_a^2 * eye(2);
+ Q_cov = B * A_noise * B.';
 % ---- rotation matrices --------------------------------------------------
 % GAUSSIAN: one R_ at the measured theta, plus derivative matrices dR_, dRt_
 %           used to propagate sigma_theta to first order.
