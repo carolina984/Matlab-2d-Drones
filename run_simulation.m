@@ -34,6 +34,8 @@ end
 % error of drone i, at step k, in world mc, for algorithm a
 err = nan(n, K, num_mc, nA);
 nees = nan(n, K, num_mc, nA);
+cmErr = nan(K, num_mc, nA);
+shErr = nan(K, num_mc, nA);
 
 %% ---- the experiment ---------------------------------------------------
 for mc = 1:num_mc
@@ -65,16 +67,20 @@ for mc = 1:num_mc
                     S = alg.correct(S, meas, k, cfg);
                 end
             end
+            E = zeros(2, n);
             for i = 1:n
                 mu = alg.estimate(S{i});
-                err(i,k,mc,a) = norm(mu(1:2) - meas.truth(:,i,k));
-                e = mu(1:2) - meas.truth(:,i,k);
-                %nees(i,k,mc,a) = e.' * (S{i}.P(1:2,1:2) \ e);
+                E(:,i) = mu(1:2) - meas.truth(:,i,k);
+                err(i,k,mc,a)  = norm(E(:,i));
+                %nees(i,k,mc,a) = E(:,i).' * (S{i}.P(1:2,1:2) \ E(:,i));
             end
+            cmErr(k,mc,a) = norm(mean(E,2));                        % common mode
+            shErr(k,mc,a) = sqrt(mean(sum((E - mean(E,2)).^2,1)));  % shape
         end
 
-        fprintf('world %2d   %-10s   mean error %6.3f m\n', ...
-                mc, names{a}, mean(mean(err(:,:,mc,a))));
+        fprintf('world %2d   %-12s   error %6.3f m   NEES %7.3f\n', ...
+                mc, names{a}, mean(err(:,:,mc,a), 'all', 'omitnan'), ...
+                              mean(nees(:,:,mc,a), 'all', 'omitnan'));
     end
 end
 
@@ -109,7 +115,29 @@ for a = 1:nA
 end
 fprintf('(negative = better than %s; "+- x" spanning zero = no difference)\n\n', names{1});
 
-
+% %% ---- consistency ------------------------------------------------------
+% runNees = zeros(num_mc, nA);
+% for mc = 1:num_mc
+%     for a = 1:nA
+%         runNees(mc,a) = mean(nees(:,:,mc,a), 'all', 'omitnan');
+%     end
+% end
+% R.nees = nees;  R.runNees = runNees;  R.cmErr = cmErr;  R.shErr = shErr;
+% 
+% fprintf('%-12s %8s %9s %8s   %8s %8s   %s\n', ...
+%         'method','NEES','95% CI','median','common','shape','verdict');
+% for a = 1:nA
+%     m  = mean(runNees(:,a));
+%     if num_mc > 1, ci = 1.96*std(runNees(:,a))/sqrt(num_mc); else, ci = NaN; end
+%     md = median(nees(:,:,:,a), 'all', 'omitnan');
+%     if      m - ci > 2, v = 'OVERCONFIDENT (P too small)';
+%     elseif  m + ci < 2, v = 'conservative  (P too large)';
+%     else,               v = 'consistent';
+%     end
+%     fprintf('%-12s %8.3f %9.3f %8.3f   %8.3f %8.3f   %s\n', names{a}, m, ci, md, ...
+%             mean(cmErr(:,:,a),'all','omitnan'), mean(shErr(:,:,a),'all','omitnan'), v);
+% end
+% fprintf('(target: mean 2.00, median 1.39 for 2-D position)\n\n');
 
 %% ---- plot: error against time, one line per algorithm -----------------
 meanOverTime = zeros(K, nA);
@@ -126,4 +154,20 @@ xlabel('time [s]');
 ylabel('mean position error [m]');
 title(sprintf('%d worlds, %d drones', num_mc, n));
 legend(names, 'Location', 'best');
+
+
+neesOverTime = zeros(K, nA);
+for a = 1:nA
+    for k = 1:K
+        neesOverTime(k,a) = mean(nees(:,k,:,a), 'all', 'omitnan');
+    end
+end
+figure('Color','w'); hold on; grid on
+plot((0:K-1)*cfg.dt, neesOverTime, 'LineWidth',1.3);
+yline(2,'k--','consistent','HandleVisibility','off');
+set(gca,'YScale','log');
+xlabel('time [s]'); ylabel('NEES');
+title('consistency over time (2 = correct)');
+legend(names,'Location','best');
+
 end

@@ -1,9 +1,4 @@
 function [P_new, mu_new, Rt_] = prediction_operation_with_angles(index, i, mu_old,P_old, theta, sigma_theta, vel_measured, u, A, B, Q_cov, H_vel, V_cov, gps_measured, add_gps, gps_cov)
-
-    A_noise = [0.4 0;
-        0 0.4];
-
-
     H_gps = [1 0 0 0;
         0 1 0 0];
 
@@ -30,7 +25,8 @@ function [P_new, mu_new, Rt_] = prediction_operation_with_angles(index, i, mu_ol
     A_noise = sigma_a^2 * eye(2);
     %cfg.Q_cov   = B * A_noise * B.';
     B*dRt_*A_noise'*dR_*B';
-    P_old  = A*P_old*A' + (B*dRt_*u)*sigma_theta^2*(u'*dR_*B') + B * A_noise * B.';% + Q_cov; 
+    %P_old  = A*P_old*A' + (B*dRt_*u)*sigma_theta^2*(u'*dR_*B') + B * A_noise * B.';% + Q_cov; 
+    P_old = A*P_old*A' + (B*dRt_*u)*sigma_theta^2*(u'*dR_*B') + 1* B * A_noise * B.';
     %P_0 = 1 * eye(4);
     % motion model factor (converted to canonical form)
     lambda_m = inv(P_old);
@@ -51,6 +47,10 @@ function [P_new, mu_new, Rt_] = prediction_operation_with_angles(index, i, mu_ol
     lambda_v = H_vel' * Rt_*(inv(C)) * R_ *H_vel;
     eta_v = H_vel' * Rt_ * (inv(C)) * vel_measured;
 
+
+    % kappa    = exp(-sigma_theta^2/2);        % 0.99501 at sigma_theta = 0.1
+    % lambda_v = kappa^2 * H_vel' * Rt_ * (inv(C)) * R_ * H_vel;
+    % eta_v    = kappa   * H_vel' * Rt_ * (inv(C)) * vel_measured;
     % likelihood factor GPS
     if add_gps
         lambda_gps = H_gps' * (inv(gps_cov)) * H_gps;

@@ -94,7 +94,7 @@ for i = 1:n
 
     mu(b(i))     = cfg.A*J.mu(b(i)) + cfg.B*(Rt_*u);
     F(b(i),b(i)) = cfg.A;
-    Q(b(i),b(i)) = (cfg.B*dRt_*u)*cfg.sigma_theta^2*(u.'*dR_*cfg.B.') + cfg.Q_cov;
+    Q(b(i),b(i)) = (cfg.B*dRt_*u)*cfg.sigma_theta^2*(u.'*dR_*cfg.B.') + cfg.B * cfg.A_noise * cfg.B.'; %cfg.Q_cov;
 end
 P = F*J.P*F.' + Q;
 

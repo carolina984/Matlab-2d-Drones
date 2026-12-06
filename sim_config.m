@@ -20,7 +20,7 @@ cfg.dt_sim = cfg.traj.dt;      % trajectory sample step [s]
 cfg.k_last = 800;
 
 % ---- sensors -----------------------------------------------------------
-cfg.sigma_theta  = 0.1;       % heading sd [rad]
+cfg.sigma_theta  = 0.02;       % heading sd [rad]
 cfg.sigma_a      = 0.17;        % accelerometer sd [m/s^2]
 cfg.sigma_process = 0.4;           % motion model
 cfg.velocity_std = 0.2;        % body-frame velocity sd [m/s]
@@ -30,18 +30,18 @@ cfg.gps_std      = 2;        % GPS sd [m]
 
 % ---- GPS availability (simplified Gilbert, two-state Markov) ----------
 cfg.gps_availability = 0.1;   % long-run fraction of steps with a fix
-cfg.gps_mean_outage  = 45;     % mean outage length [steps]
+cfg.gps_mean_outage  = 20;     % mean outage length [steps]
 
 % who gets gps
 
 %cfg.gps_receivers = 2;        % one anchor
 %cfg.gps_receivers = [2 5];    % two, on opposite sides of the hex
-cfg.gps_receivers = 1:19;      % everyone (the line becomes a no-op)
+cfg.gps_receivers = 1:cfg.num_uavs;      % everyone (the line becomes a no-op)
 %cfg.gps_receivers = [];       % nobody — the fully GPS-denied baseline
 
 % ---- cooperation -------------------------------------------------------
 cfg.range_max          = 16;
-cfg.correction_t = 1;  % [s] between SPAWN rounds
+cfg.correction_t = 2;  % [s] between SPAWN rounds
 cfg.num_spawn_iter       = 2;
 
 % ---- particles ---------------------------------------------------------
@@ -51,7 +51,7 @@ cfg.kk            = 2;         % candidate oversampling
 cfg.h = 0.15;      % kernel bandwidth
 
 % ---- initialisation ----------------------------------------------------
-cfg.start = 0;
+cfg.start = 1;
 
 if cfg.start == 0
     %Warm Start
