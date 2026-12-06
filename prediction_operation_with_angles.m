@@ -25,7 +25,7 @@ function [P_new, mu_new, Rt_] = prediction_operation_with_angles(index, i, mu_ol
     A_noise = sigma_a^2 * eye(2);
     %cfg.Q_cov   = B * A_noise * B.';
     %P_old  = A*P_old*A' + (B*dRt_*u)*sigma_theta^2*(u'*dR_*B') + B * A_noise * B.';% + Q_cov; 
-    P_old = (A*P_old*A')/0.65 + (B*dRt_*u)*sigma_theta^2*(u'*dR_*B') + B * A_noise * B.';
+    P_old = (A*P_old*A') + (B*dRt_*u)*sigma_theta^2*(u'*dR_*B') + B * A_noise * B.';
     %P_0 = 1 * eye(4);
     % motion model factor (converted to canonical form)
     lambda_m = inv(P_old);

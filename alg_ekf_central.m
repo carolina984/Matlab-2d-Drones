@@ -96,7 +96,7 @@ for i = 1:n
     F(b(i),b(i)) = cfg.A;
     Q(b(i),b(i)) = (cfg.B*dRt_*u)*cfg.sigma_theta^2*(u.'*dR_*cfg.B.') + cfg.B * cfg.A_noise * cfg.B.'; %cfg.Q_cov;
 end
-P = F*J.P*F.' + Q;
+P = (F*J.P*F.') + Q;
 
 % ---- local measurements, in information form (exactly as the per-drone
 %      filter does them, just placed into the right block)

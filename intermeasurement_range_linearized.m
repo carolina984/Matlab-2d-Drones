@@ -10,7 +10,7 @@ function [mu_new, P_new] = intermeasurement_range_linearized(mu_j, P_j, mu_i, P_
     
     A = ((H * (mu_j-mu_i)).' * H) / norm(H * (mu_j-mu_i));
     z_tilde = z - norm(H * (mu_j-mu_i)) - A * mu_i;
-    cov = A * P_j * A.' + R;
+    cov = (A * P_j * A.' + R)/ 0.17;
     
     lambda_r = A.' * inv(cov) * A;
     eta_r = -A.' * inv(cov) * z_tilde;

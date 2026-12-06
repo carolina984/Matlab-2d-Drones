@@ -13,7 +13,8 @@ clear
 
 %R = run_simulation({@alg_pred_lin}, 10, sim_config(struct('num_spawn_iter',2)));
 %R = run_simulation({@alg_ekf_central, @alg_pred_lin, @alg_spawn_range_lin, @alg_bp_range_lin}, 10); %, @alg_spawn_range_pf
-R = run_simulation({@() alg_ekf_central('lidar'), @alg_ekf_central, @alg_spawn_range_lin, @alg_spawn_lidar, @alg_bp_range_lin, @alg_bp_lidar}, 30);
+R = run_simulation({@() alg_ekf_central('lidar'), @alg_ekf_central, @alg_pred_lin, @alg_spawn_range_lin, @alg_spawn_lidar, @alg_bp_range_lin, @alg_bp_lidar}, 15);
+% end
 %R = run_simulation({@alg_pred_lin}, 5);
 % for t = [0.5 1 2 5 10 20]
 %     cfg = sim_config(struct('correction_t', t));

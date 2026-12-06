@@ -18,7 +18,7 @@ function [mu_new, P_new] = intermeasurements_lidar(theta, sigma_theta, mu_j, Pj,
 
     for i = 1:1
         aux = (dR_ * Hj * mu_j +dR_ *Hi * mu_i);
-        C = R_ * Hj * Pj *Hj' *Rt_ + aux * sigma_theta^2 *aux' + R_ * L_cov * Rt_;
+        C = (R_ * Hj * Pj *Hj' *Rt_ + aux * sigma_theta^2 *aux' + R_ * L_cov * Rt_) / 0.18;
 
         lambda_l = Hi' * Rt_ * inv(C) * R_ * Hi;
         eta_l = Hi' * Rt_ * (C \ (lidar_measurement - R_*Hj*mu_j)); %(((lidar_measurement' - (R_ * Hj * mu_j)') * (inv(C)) * R_ * Hi))';
