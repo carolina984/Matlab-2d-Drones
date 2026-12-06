@@ -20,7 +20,7 @@ cfg.dt_sim = cfg.traj.dt;      % trajectory sample step [s]
 cfg.k_last = 800;
 
 % ---- sensors -----------------------------------------------------------
-cfg.sigma_theta  = 0.02;       % heading sd [rad]
+cfg.sigma_theta  = 0.015;       % heading sd [rad]
 cfg.sigma_a      = 0.17;        % accelerometer sd [m/s^2]
 cfg.sigma_process = 0.4;           % motion model
 cfg.velocity_std = 0.2;        % body-frame velocity sd [m/s]
